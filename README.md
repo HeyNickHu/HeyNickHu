@@ -1,8 +1,5 @@
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/studio-night.svg">
-  <img width="1440" src="./assets/studio-day.svg" alt="Hey, I'm Nick Hu · Developer &amp; Maker">
-</picture>
+  <img width="1440" src="https://raw.githubusercontent.com/HeyNickHu/HeyNickHu/profile-banner/banner.svg" alt="Hey, I'm Nick Hu · Developer &amp; Maker">
 </p>
 
 你好，我是 **Nick Hu**。我做些能省几步操作的小工具，分享开源软件，也在探索怎么把 AI 用进日常工作。
