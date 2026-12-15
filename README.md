@@ -4,6 +4,22 @@
 
 你好，我是 **Nick Hu**。我做些能省几步操作的小工具，分享开源软件，也在探索怎么把 AI 用进日常工作。
 
+## 💻 Tech Stack
+
+<p align="center">
+  <img src="./assets/stack/backend.svg" height="48" alt="Java · Spring · Maven · MySQL · Redis" title="Java · Spring · Maven · MySQL · Redis">
+  <img src="./assets/stack/languages.svg" height="48" alt="Python · JavaScript · Git · GitHub · Docker" title="Python · JavaScript · Git · GitHub · Docker">
+  <img src="./assets/stack/workspace.svg" height="48" alt="IntelliJ IDEA · VS Code · GitHub Actions · Obsidian · Markdown" title="IntelliJ IDEA · VS Code · GitHub Actions · Obsidian · Markdown">
+</p>
+
+<p align="center">
+  <img src="./assets/stack/spring.svg" height="28" alt="Spring Boot · Spring MVC" title="Spring Boot · Spring MVC">
+  <img src="./assets/stack/data.svg" height="28" alt="MyBatis · Neo4j" title="MyBatis · Neo4j"><br>
+  <img src="./assets/stack/assistants.svg" height="28" alt="Codex · Claude Code" title="Codex · Claude Code">
+  <img src="./assets/stack/ai-tools.svg" height="28" alt="Cursor · MCP" title="Cursor · MCP"><br>
+  <img src="./assets/stack/ai.svg" height="28" alt="LLM · RAG · AI Agent" title="LLM · RAG · AI Agent">
+</p>
+
 ### <img src="./assets/linekit.svg" width="25" alt=""> LineKit · 离线文本整理
 
 把几份文档里的链接粘到一起，每行一条。LineKit 会按原顺序去重、去空行，还能把结果转成 Markdown 列表或 JSON 数组。
@@ -98,14 +114,7 @@ WHERE id = 42 AND stock > 0;
 </details>
 
 <details>
-<summary><strong>看看我的后端技术栈和练习</strong></summary>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/tools-dark.svg">
-    <img src="./assets/tools-light.svg" width="680" alt="技术栈 · Java、Spring Boot、MyBatis、MySQL、Redis">
-  </picture>
-</p>
+<summary><strong>后端练习 · 从入库单到库存更新</strong></summary>
 
 在 [仓库管理练习](https://github.com/HeyNickHu/wms) 里，保存入库单和实际增加库存是两步。可以从 [审核逻辑](https://github.com/HeyNickHu/wms/blob/accd3593c32317770050de4c416a7ed648cfb7be/src/main/java/com/_520it/wms/service/impl/StockIncomeBillServiceImpl.java#L126-L143) 读到 [库存单价的计算](https://github.com/HeyNickHu/wms/blob/accd3593c32317770050de4c416a7ed648cfb7be/src/main/java/com/_520it/wms/service/impl/ProductStockServiceImpl.java#L38-L48)。
 
