@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>LineKit · Nick Hu</title>
+<style>
+:root{--ink:#163744;--sea:#057263;--mist:#e2f6ed;--line:#ccd8d4;--sun:#ffb66f;--surface:#fffef9;--bg:#f6f5eb;--muted:#506975;--grid:#273d3710;--mono:Menlo,Consolas,monospace;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--ink:#f3ead6;--sea:#8defda;--mist:#223e43;--surface:#172432;--bg:#101927;--line:#34475b;--muted:#a7b8c6;--grid:#c0eae308}}
+*{box-sizing:border-box}body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px, transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{width:min(1040px,93%);margin:clamp(24px,6vw,76px) auto}
+header,nav,.tools,.editor h2,footer,.brand,fieldset{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,nav,.editor h2,footer{justify-content:space-between}
+h1,h2,p{margin:0}h1{font:bold clamp(28px,5vw,44px)/1.1 var(--mono);letter-spacing:-2.5px}h2{font-size:16px}
+small{color:var(--muted);font-size:13px}header>small{font:13px var(--mono)}p{margin:13px 0 25px;color:var(--muted)}
+.box{border:2px solid var(--ink);background:var(--surface);border-radius:12px;box-shadow:5px 6px 0 var(--ink)}
+nav,footer{padding:18px 22px}nav{border-bottom:1px solid var(--line)}
+fieldset{border:none;margin:0;padding:0;column-gap:18px}
+label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px}input{accent-color:#0a7566;margin:0;width:16px;height:16px}
+button,select{font:inherit;font-weight:550;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:7px;cursor:pointer;padding:7px 12px;font-size:14px}
+button:not(:disabled):hover,select:hover{border-color:var(--sea);color:var(--sea)}button:disabled{opacity:.48;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.editors{display:grid;grid-template-columns:1fr 1fr}.editor{min-width:0}.editor+.editor{border-left:1px solid var(--line);background:linear-gradient(var(--mist),transparent 68%)}
+.editor h2{padding:16px 22px 10px}.editor small{font-weight:400}
+textarea{outline:none;display:block;width:100%;resize:vertical;background:transparent;border:0;border-radius:0;min-height:150px;height:clamp(245px,36vh,500px);padding:12px 22px 20px;color:var(--ink);line-height:1.85;font-size:15px;font-family:var(--mono);tab-size:2}
+textarea:focus{box-shadow:inset 0 0 0 2px var(--sea)}textarea::placeholder{color:var(--muted)}
+footer{border-top:1px solid var(--line)}#copy{background:var(--sun);border:1.5px solid #163744;color:#142f39;box-shadow:2px 2px #163744;padding:9px 19px}
+#copy:not(:disabled):hover{background:#ffcf92}#copy:active{transform:translate(2px,2px);box-shadow:none}#demo{background:var(--mist);color:var(--sea)}
+#report{color:var(--muted);font-size:13px}#status{color:var(--sea);font-size:14px}
+@media(max-width:740px){.editors{grid-template-columns:1fr}.editor+.editor{border-left:0;border-top:1px solid var(--line)}textarea{height:160px}nav,footer,.editor h2{padding:13px}textarea{padding:10px 13px}fieldset{gap:12px}header>small{font-size:11px}.tools{gap:7px}.brand{gap:8px}}
+</style>
+<main>
+<header><div class="brand"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#163744" d="M2 1h15v2h2v2h2v2h2v15h-2v2H2z"/><path fill="#7cdec1" d="M4 3h11v6h6v13H4z"/><path fill="#ffbe79" d="M17 4h1v2h2v1h-3z"/><path fill="#163744" d="M7 7h5v2H7zM7 12h11v2H7zM7 17h8v2H7z"/></svg><h1>LineKit</h1></div><small>by Nick Hu</small></header>
+<p>粘贴一列文本，整理成可以直接用的清单。所有处理都在当前页面完成。</p>
+<div class="box">
+<nav><fieldset aria-label="整理选项"><label><input type="checkbox" id="trim" checked>去首尾空格</label><label><input type="checkbox" id="empty" checked>去空行</label><label><input type="checkbox" id="unique" checked>去重</label></fieldset>
+<div class="tools"><button id="demo">载入示例</button><button id="reset">清空</button></div></nav>
+<div class="editors">
+<div class="editor"><h2><label for="source">原始文本</label><small id="before"></small></h2><textarea id="source" spellcheck="false" placeholder="每行一项，或点「载入示例」试试看…"></textarea></div>
+<div class="editor"><h2><label for="result">整理结果</label><small id="after"></small></h2><textarea id="result" readonly spellcheck="false" placeholder="结果会实时出现在这里"></textarea></div>
+</div>
+<footer><label>格式<select id="format"><option value="text">纯文本</option><option value="md">Markdown 列表</option><option value="json">JSON 数组</option></select></label>
+<span id="report"></span><div class="tools"><span role="status" id="status"></span><button id="copy">复制结果</button></div></footer>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id), src=$('source'), dst=$('result')
+function update(){
+ const rows=src.value===''?[]:src.value.split('\n')
+ let a=$('trim').checked?rows.map(x=>x.trim()):rows
+ if($('empty').checked)a=a.filter(x=>x.trim().length)
+ const removed=rows.length-a.length, n=a.length
+ if($('unique').checked)a=Array.from(new Set(a))
+ const fmt=$('format').value
+ dst.value=fmt==='json'?JSON.stringify(a,null,2):(fmt==='md'?a.map(x=>'- '+x):a).join('\n')
+ $('before').textContent=rows.length+' 行'
+ $('after').textContent=a.length+' 项'
+ $('report').textContent=rows.length?'已去掉 '+removed+' 个空行、'+(n-a.length)+' 个重复项':'按原顺序保留首次出现的内容'
+ $('status').textContent=''
+ $('copy').disabled=!dst.value
+ $('reset').disabled=!src.value
+ $('demo').disabled=!!src.value
+}
+document.querySelectorAll('input,select,#source').forEach(el=>el.addEventListener('input',update))
+$('demo').onclick=()=>{src.value=' LocalSend\nExcalidraw\n\nOllama\nLocalSend\n  Excalidraw  ';update()}
+$('reset').onclick=()=>{src.value='';update();src.focus()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(dst.value);$('status').textContent='已复制'}catch{dst.focus();dst.select();$('status').textContent='已选中，请用 ⌘C 或 Ctrl+C 复制'}}
+update()
+</script>
+</html>
