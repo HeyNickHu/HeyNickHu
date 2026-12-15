@@ -1,0 +1,63 @@
+name: Profile banner
+
+on:
+  schedule:
+    # Beijing 07:00 and 19:00, plus a retry at :17. Cron is in UTC.
+    - cron: '0,17 11,23 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/banner.yml'
+      - 'assets/studio-day.svg'
+      - 'assets/studio-night.svg'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-banner
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'HeyNickHu/HeyNickHu'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Publish the current scene to the profile-banner branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Use actual execution time, even if the scheduler started late.
+          hour=$(TZ=Asia/Shanghai date +%H)
+          scene=night
+          if (( 10#$hour >= 7 && 10#$hour < 19 )); then scene=day; fi
+          echo "Scene: $scene (UTC+8, hour $hour)"
+          source_file="assets/studio-$scene.svg"
+          test -s "$source_file"
+          cp "$source_file" "$RUNNER_TEMP/banner.svg"
+
+          branch=profile-banner
+          remote=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [[ -n "$remote" ]]; then
+            git fetch --no-tags --depth=1 origin "refs/heads/$branch"
+            git switch -C "$branch" FETCH_HEAD
+          else
+            git switch --orphan "$branch"
+          fi
+
+          # The generated branch contains just the active image.
+          mv -f "$RUNNER_TEMP/banner.svg" banner.svg
+          git add -- banner.svg
+          if git diff --cached --quiet; then
+            echo 'The published scene is already current.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Display the $scene scene (UTC+8)"
+          git push origin "HEAD:refs/heads/$branch"
