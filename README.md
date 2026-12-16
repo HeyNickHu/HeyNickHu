@@ -4,6 +4,12 @@
 
 你好，我是 **Nick Hu**。我做些能省几步操作的小工具，分享开源软件，也在探索怎么把 AI 用进日常工作。
 
+### <img src="https://raw.githubusercontent.com/HeyNickHu/clickdoc/main/src/clickdoc/reviewer/app.png" width="25" alt=""> [clickdoc](https://github.com/HeyNickHu/clickdoc) · 把点击变成图文教程
+
+我做了一个能边操作边截图的小工具。比如在看板上创建任务，点三次就能得到三张标好位置和序号的截图。补几句说明，就可以把教程发给同事。录制和编辑都在本机完成。
+
+[**查看项目**](https://github.com/HeyNickHu/clickdoc)　·　[30 秒演示](https://github.com/HeyNickHu/clickdoc/blob/main/docs/walkthrough.gif)　·　[下载示例 PDF](https://github.com/HeyNickHu/clickdoc/releases/download/v0.5.0/clickdoc-example.pdf)　·　[安装 Mac 版](https://github.com/HeyNickHu/clickdoc#安装-mac-版)
+
 ## 💻 Tech Stack
 
 <p align="center">
